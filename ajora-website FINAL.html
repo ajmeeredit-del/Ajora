@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AJORA — Search Smart. Shop Better.</title>
+<meta name="description" id="seoMeta" content="Find, compare and save on top products from Amazon, Flipkart & more — all in one place."/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f6fa;color:#1a1a2e;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+
+/* ── NAVBAR ── */
+.navbar{background:#fff;border-bottom:1px solid #e8eaf0;padding:0 32px;display:flex;align-items:center;gap:20px;height:64px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.nav-logo{display:flex;flex-direction:column;min-width:100px;}
+.nav-logo-text{font-size:22px;font-weight:900;color:#1a1a2e;letter-spacing:-0.5px;}
+.nav-logo-tag{font-size:9px;color:#888;letter-spacing:0.3px;margin-top:-2px;}
+.nav-search{flex:1;display:flex;border:1.5px solid #dde2f0;border-radius:8px;overflow:hidden;max-width:440px;transition:border-color 0.2s;}
+.nav-search:focus-within{border-color:#2563EB;}
+.nav-search input{flex:1;border:none;padding:10px 16px;font-size:14px;outline:none;color:#333;}
+.nav-search button{background:#2563EB;border:none;padding:0 16px;cursor:pointer;color:white;font-size:16px;transition:background 0.15s;}
+.nav-search button:hover{background:#1d4ed8;}
+.nav-links{display:flex;align-items:center;gap:4px;margin-left:16px;}
+.nav-link{color:#444;font-size:14px;padding:8px 14px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap;transition:all 0.15s;}
+.nav-link:hover{background:#f0f4ff;color:#2563EB;}
+.nav-link.active{color:#2563EB;}
+.nav-actions{display:flex;align-items:center;gap:12px;margin-left:8px;}
+.nav-btn-login{display:flex;align-items:center;gap:6px;border:1px solid #dde2f0;border-radius:8px;padding:8px 16px;font-size:13px;cursor:pointer;color:#444;transition:all 0.15s;}
+.nav-btn-login:hover{border-color:#2563EB;color:#2563EB;}
+.nav-wishlist{background:none;border:none;font-size:18px;cursor:pointer;color:#888;padding:6px;border-radius:6px;}
+.nav-wishlist:hover{color:#e11d48;background:#fff1f2;}
+
+/* ── CURRENCY SWITCHER ── */
+.curr-bar{background:#f0f4ff;border-bottom:1px solid #dde2f0;padding:5px 32px;display:flex;justify-content:flex-end;align-items:center;gap:12px;font-size:11px;color:#666;}
+.curr-wrap{display:flex;border:1px solid #c7d2fe;border-radius:4px;overflow:hidden;}
+.curr-btn{background:white;border:none;padding:3px 10px;font-size:11px;cursor:pointer;color:#555;font-family:inherit;font-weight:600;transition:all 0.15s;}
+.curr-btn.active{background:#2563EB;color:white;}
+.curr-btn:hover:not(.active){background:#eef2ff;}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#EBF4FF 0%,#dbeafe 60%,#e0f2fe 100%);padding:52px 32px 40px;display:flex;align-items:center;gap:40px;min-height:300px;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;right:280px;top:50%;transform:translateY(-50%);width:260px;height:260px;background:radial-gradient(circle,rgba(37,99,235,0.08) 0%,transparent 70%);border-radius:50%;pointer-events:none;}
+.hero-content{flex:1;max-width:520px;}
+.hero-eyebrow{color:#2563EB;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
+.hero-title{font-size:38px;font-weight:800;color:#1a1a2e;line-height:1.18;margin-bottom:6px;}
+.hero-title span{color:#2563EB;}
+.hero-subtitle{font-size:14px;color:#556;margin-bottom:20px;line-height:1.6;}
+.hero-search{display:flex;border-radius:10px;overflow:hidden;box-shadow:0 4px 18px rgba(37,99,235,0.15);margin-bottom:16px;}
+.hero-search input{flex:1;border:none;padding:14px 20px;font-size:14px;outline:none;color:#333;}
+.hero-search button{background:#2563EB;color:white;border:none;padding:0 28px;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background 0.15s;}
+.hero-search button:hover{background:#1d4ed8;}
+.popular-searches{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.pop-label{font-size:12px;color:#888;}
+.pop-tag{background:white;border:1px solid #dde2f0;border-radius:20px;padding:4px 12px;font-size:12px;color:#444;cursor:pointer;transition:all 0.15s;}
+.pop-tag:hover{border-color:#2563EB;color:#2563EB;background:#eef2ff;}
+.hero-img{flex-shrink:0;width:360px;display:flex;align-items:center;justify-content:center;font-size:100px;position:relative;}
+.hero-img-circle{width:300px;height:300px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(37,99,235,0.12);font-size:90px;}
+
+/* ── MAIN LAYOUT ── */
+.page{display:grid;grid-template-columns:1fr 280px;gap:24px;padding:28px 32px;max-width:1280px;margin:0 auto;}
+.content{min-width:0;}
+.sidebar{min-width:0;}
+
+/* ── SECTION HEADER ── */
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.sec-hd h2{font-size:18px;font-weight:700;color:#1a1a2e;display:flex;align-items:center;gap:6px;}
+.sec-hd a{font-size:13px;color:#2563EB;cursor:pointer;display:flex;align-items:center;gap:4px;font-weight:500;}
+.sec-hd a:hover{text-decoration:underline;}
+
+/* ── CATEGORY GRID ── */
+.cat-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:28px;}
+.cat-card{background:white;border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;transition:all 0.15s;border:1px solid #f0f0f0;}
+.cat-card:hover{border-color:#2563EB;box-shadow:0 4px 14px rgba(37,99,235,0.1);transform:translateY(-2px);}
+.cat-card .cat-icon{font-size:34px;margin-bottom:8px;display:block;background:#f5f6fa;border-radius:8px;padding:8px;}
+.cat-card span{font-size:11.5px;font-weight:600;color:#333;}
+
+/* ── TRENDING ── */
+.prod-scroll{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:28px;}
+.prod-card{background:white;border-radius:10px;padding:12px;cursor:pointer;transition:all 0.15s;border:1px solid #f0f0f0;position:relative;}
+.prod-card:hover{border-color:#2563EB;box-shadow:0 4px 16px rgba(37,99,235,0.1);transform:translateY(-2px);}
+.prod-card-badge{position:absolute;top:10px;left:10px;font-size:9px;font-weight:bold;padding:3px 7px;border-radius:4px;z-index:1;}
+.badge-bestseller{background:#22c55e;color:white;}
+.badge-popular{background:#f97316;color:white;}
+.badge-trending{background:#8b5cf6;color:white;}
+.prod-card-img{height:110px;background:#f5f6fa;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:48px;margin-bottom:10px;overflow:hidden;}
+.prod-card-img img{width:100%;height:100%;object-fit:contain;}
+.prod-card-name{font-size:12px;font-weight:600;color:#1a1a2e;line-height:1.35;height:32px;overflow:hidden;margin-bottom:5px;}
+.prod-stars{color:#f59e0b;font-size:11px;margin-bottom:3px;}
+.prod-stars span{color:#888;font-size:10px;}
+.prod-price{font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:8px;}
+.prod-deal-btn{display:block;width:100%;text-align:center;background:white;border:1.5px solid #2563EB;color:#2563EB;border-radius:6px;padding:5px;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.prod-deal-btn:hover{background:#2563EB;color:white;}
+.prod-deal-btn.aff{background:#2563EB;color:white;}
+.prod-deal-btn.aff:hover{background:#1d4ed8;}
+
+/* ── COMPARISONS ── */
+.comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+.comp-card{background:white;border-radius:10px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;border:1px solid #f0f0f0;transition:all 0.15s;}
+.comp-card:hover{border-color:#2563EB;box-shadow:0 4px 14px rgba(37,99,235,0.1);}
+.comp-imgs{display:flex;gap:-8px;flex-shrink:0;}
+.comp-img{width:52px;height:52px;background:#f5f6fa;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid white;}
+.comp-img:not(:first-child){margin-left:-10px;}
+.comp-info{flex:1;min-width:0;}
+.comp-title{font-size:13px;font-weight:700;color:#1a1a2e;margin-bottom:2px;}
+.comp-sub{font-size:11px;color:#888;margin-bottom:8px;}
+.comp-btn{background:#2563EB;color:white;border:none;border-radius:6px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;transition:background 0.15s;}
+.comp-btn:hover{background:#1d4ed8;}
+
+/* ── TOP PICKS ── */
+.filters-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.filter-sel{background:white;border:1px solid #dde2f0;border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer;color:#444;font-family:inherit;}
+.filter-sel:focus{outline:none;border-color:#2563EB;}
+.top-picks-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;}
+
+/* ── AFFILIATE PANEL ── */
+.aff-panel{background:white;border:2px dashed #2563EB;border-radius:10px;padding:18px;margin-bottom:28px;}
+.aff-panel h3{font-size:15px;font-weight:700;color:#1a1a2e;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+.aff-panel p{font-size:12px;color:#888;margin-bottom:14px;}
+.aff-form{display:grid;grid-template-columns:1.4fr 0.7fr 1.4fr 1fr auto;gap:10px;align-items:end;}
+.aff-field label{display:block;font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;}
+.aff-field input{width:100%;border:1px solid #dde2f0;border-radius:6px;padding:8px 10px;font-size:13px;outline:none;font-family:inherit;}
+.aff-field input:focus{border-color:#2563EB;}
+.aff-add-btn{background:#2563EB;color:white;border:none;border-radius:6px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;height:37px;}
+.aff-add-btn:hover{background:#1d4ed8;}
+
+/* ── AI SEO PANEL ── */
+.ai-panel{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);border-radius:10px;padding:18px;margin-bottom:28px;color:white;}
+.ai-panel-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.ai-badge{background:#FF9900;color:#0a0f1a;font-size:9px;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:1px;}
+.ai-panel h3{font-size:14px;font-weight:700;}
+.ai-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;}
+.ai-field label{display:block;font-size:10px;font-weight:700;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;}
+.ai-field input{width:100%;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:8px 10px;font-size:13px;color:white;outline:none;font-family:inherit;}
+.ai-field input::placeholder{color:rgba(255,255,255,0.4);}
+.ai-field input:focus{border-color:rgba(255,255,255,0.6);}
+.ai-run-btn{background:#FF9900;color:#0a0f1a;border:none;border-radius:6px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;height:37px;}
+.ai-run-btn:hover{background:#e88b00;}
+.ai-run-btn:disabled{background:#888;color:#ccc;cursor:not-allowed;}
+.ai-output{margin-top:12px;background:rgba(0,0,0,0.25);border-radius:6px;padding:12px;font-size:12px;line-height:1.6;display:none;}
+.ai-output.show{display:block;}
+.ai-output .ai-lbl{color:#FF9900;font-weight:700;font-size:10px;text-transform:uppercase;margin-bottom:4px;}
+.ai-copy{background:transparent;border:1px solid rgba(255,255,255,0.3);color:white;border-radius:4px;padding:2px 8px;font-size:10px;cursor:pointer;float:right;}
+.ai-copy:hover{background:rgba(255,255,255,0.1);}
+
+/* ── SIDEBAR ── */
+.sidebar-card{background:white;border-radius:10px;padding:18px;margin-bottom:16px;border:1px solid #f0f0f0;}
+.sidebar-card h3{font-size:15px;font-weight:700;color:#1a1a2e;margin-bottom:14px;}
+.feature-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+.feature-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.fi-blue{background:#dbeafe;}
+.fi-green{background:#dcfce7;}
+.fi-orange{background:#fff7ed;}
+.fi-purple{background:#f3e8ff;}
+.feature-text h4{font-size:13px;font-weight:700;color:#1a1a2e;margin-bottom:2px;}
+.feature-text p{font-size:11px;color:#888;line-height:1.4;}
+.subscribe-card{background:white;border-radius:10px;padding:18px;margin-bottom:16px;border:1px solid #f0f0f0;}
+.subscribe-card h3{font-size:14px;font-weight:700;margin-bottom:4px;}
+.subscribe-card p{font-size:12px;color:#888;margin-bottom:12px;line-height:1.5;}
+.sub-input{border:1px solid #dde2f0;border-radius:6px;padding:9px 12px;font-size:13px;width:100%;margin-bottom:8px;outline:none;font-family:inherit;}
+.sub-input:focus{border-color:#2563EB;}
+.sub-btn{background:#2563EB;color:white;border:none;border-radius:6px;padding:10px;font-size:13px;font-weight:700;width:100%;cursor:pointer;transition:background 0.15s;}
+.sub-btn:hover{background:#1d4ed8;}
+.social-card{background:white;border-radius:10px;padding:18px;border:1px solid #f0f0f0;}
+.social-card h3{font-size:14px;font-weight:700;margin-bottom:12px;}
+.social-icons{display:flex;gap:10px;}
+.soc-btn{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:transform 0.15s;}
+.soc-btn:hover{transform:scale(1.12);}
+.soc-ig{background:linear-gradient(135deg,#f59e0b,#ef4444,#ec4899);}
+.soc-yt{background:#ef4444;}
+.soc-tg{background:#2563EB;}
+.soc-fb{background:#1d4ed8;}
+
+/* ── FOOTER ── */
+.footer{background:#1a1a2e;color:#ccc;padding:0;}
+.footer-main{display:grid;grid-template-columns:220px repeat(4,1fr);gap:32px;padding:36px 32px;}
+.footer-brand .f-logo{font-size:20px;font-weight:900;color:white;margin-bottom:4px;}
+.footer-brand .f-tag{font-size:12px;color:#888;margin-bottom:12px;}
+.footer-brand .f-socials{display:flex;gap:8px;margin-top:12px;}
+.f-soc{width:32px;height:32px;border-radius:6px;background:#2d3250;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:background 0.15s;}
+.f-soc:hover{background:#2563EB;}
+.footer-col h4{font-size:13px;font-weight:700;color:white;margin-bottom:12px;}
+.footer-col a{display:block;font-size:12px;color:#888;margin-bottom:7px;cursor:pointer;transition:color 0.12s;}
+.footer-col a:hover{color:#60a5fa;}
+.footer-bottom{background:#111827;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#666;}
+.footer-bottom span{color:#888;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:#1a1a2e;color:white;padding:12px 20px;border-radius:8px;font-size:13px;font-weight:600;z-index:9999;display:none;border-left:4px solid #2563EB;box-shadow:0 6px 20px rgba(0,0,0,0.25);}
+
+/* ── SEARCH SUGGESTIONS ── */
+.nav-search-wrap{flex:1;display:flex;border:1.5px solid #dde2f0;border-radius:8px;overflow:visible;max-width:440px;transition:border-color 0.2s;position:relative;}
+.nav-search-wrap:focus-within{border-color:#2563EB;}
+.search-sugg-box{position:absolute;top:44px;left:0;right:0;background:white;border:1px solid #dde2f0;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:500;display:none;}
+.sugg-item{padding:10px 14px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;color:#333;}
+.sugg-item:hover{background:#eef2ff;color:#2563EB;}
+
+@media(max-width:1024px){
+  .page{grid-template-columns:1fr;padding:20px 16px;}
+  .sidebar{display:none;}
+  .prod-scroll,.top-picks-grid{grid-template-columns:repeat(3,1fr);}
+  .cat-grid{grid-template-columns:repeat(4,1fr);}
+  .comp-grid{grid-template-columns:repeat(2,1fr);}
+  .aff-form{grid-template-columns:1fr 1fr;}
+  .ai-form{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:640px){
+  .hero{flex-direction:column;padding:28px 16px;}
+  .hero-img{display:none;}
+  .navbar{padding:0 16px;gap:10px;}
+  .nav-links,.nav-actions{display:none;}
+  .prod-scroll,.top-picks-grid{grid-template-columns:repeat(2,1fr);}
+  .cat-grid{grid-template-columns:repeat(3,1fr);}
+  .comp-grid{grid-template-columns:1fr;}
+  .footer-main{grid-template-columns:1fr 1fr;gap:20px;padding:24px 16px;}
+  .aff-form,.ai-form{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- ══ CURRENCY BAR ══ -->
+<div class="curr-bar">
+  <span>Currency:</span>
+  <div class="curr-wrap">
+    <button class="curr-btn active" id="btnUSD" onclick="setCur('USD')">$ USD</button>
+    <button class="curr-btn" id="btnINR" onclick="setCur('INR')">₹ INR</button>
+  </div>
+  <span id="rateLabel" style="font-style:italic;">1 USD = ₹83.50</span>
+  <span>|</span>
+  <a style="color:#2563EB;cursor:pointer;">Amazon Affiliate</a>
+  <a style="color:#2563EB;cursor:pointer;">Flipkart Affiliate</a>
+</div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-text">AJORA</div>
+    <div class="nav-logo-tag">Search Smart. Shop Better.</div>
+  </div>
+  <div class="nav-search-wrap">
+    <input type="text" id="navSearch" placeholder="Search for products, brands and more..." style="flex:1;border:none;padding:10px 16px;font-size:14px;outline:none;border-radius:8px 0 0 8px;" oninput="handleSearch(this.value)" onblur="setTimeout(hideSugg,200)"/>
+    <div class="search-sugg-box" id="suggBox"></div>
+    <button onclick="doSearch()" style="background:#2563EB;border:none;padding:0 16px;cursor:pointer;color:white;font-size:16px;border-radius:0 6px 6px 0;">&#128269;</button>
+  </div>
+  <div class="nav-links">
+    <div class="nav-link active">Categories &#9660;</div>
+    <div class="nav-link">Deals</div>
+    <div class="nav-link">Comparisons</div>
+    <div class="nav-link">Blog</div>
+  </div>
+  <div class="nav-actions">
+    <div class="nav-btn-login">&#128100; Login</div>
+    <button class="nav-wishlist">&#9825;</button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">FIND. COMPARE. SAVE.</div>
+    <h1 class="hero-title">Find the Best Products <span>Instantly</span></h1>
+    <p class="hero-subtitle">Search, compare and find the top products from Amazon, Flipkart &amp; more — all in one place.</p>
+    <div class="hero-search">
+      <input type="text" placeholder='Search for "camera under 50k", "laptop for editing"...' id="heroSearch"/>
+      <button onclick="doHeroSearch()">Search</button>
+    </div>
+    <div class="popular-searches">
+      <span class="pop-label">Popular Searches:</span>
+      <span class="pop-tag" onclick="setSearch('Camera')">Camera</span>
+      <span class="pop-tag" onclick="setSearch('Laptop')">Laptop</span>
+      <span class="pop-tag" onclick="setSearch('Headphones')">Headphones</span>
+      <span class="pop-tag" onclick="setSearch('Smartwatch')">Smartwatch</span>
+      <span class="pop-tag" onclick="setSearch('Gaming Chair')">Gaming Chair</span>
+      <span class="pop-tag" onclick="setSearch('Monitor')">Monitor</span>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="hero-img-circle">&#127909;&#127911;&#9201;</div>
+  </div>
+</div>
+
+<!-- ══ AFFILIATE UPLOAD PANEL ══ -->
+<div style="padding:0 32px;margin-top:20px;">
+  <div class="aff-panel">
+    <h3>&#128279; Upload Affiliate Products <span style="font-size:11px;font-weight:400;color:#888;">(Add your links — they appear as product cards instantly)</span></h3>
+    <p>Works with Amazon Associates, Flipkart Affiliate, ShareASale, or any affiliate URL. Prices auto-convert with USD ↔ INR.</p>
+    <div class="aff-form">
+      <div class="aff-field"><label>Product Name *</label><input type="text" id="affName" placeholder="e.g. Sony WH-1000XM5"/></div>
+      <div class="aff-field"><label>Price (INR) *</label><input type="number" id="affPrice" placeholder="e.g. 24990" min="0"/></div>
+      <div class="aff-field"><label>Affiliate Link *</label><input type="url" id="affLink" placeholder="https://amzn.to/xxxxx"/></div>
+      <div class="aff-field"><label>Image URL (optional)</label><input type="url" id="affImg" placeholder="https://..."/></div>
+      <button class="aff-add-btn" onclick="addAff()">+ Add Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AI SEO PANEL ══ -->
+<div style="padding:0 32px;margin-top:0;">
+  <div class="ai-panel">
+    <div class="ai-panel-head">
+      <span class="ai-badge">&#129504; AI POWERED</span>
+      <h3>Ajora AI — Auto SEO Meta Generator (OpenAI GPT-4o-mini)</h3>
+    </div>
+    <div class="ai-form">
+      <div class="ai-field"><label>Product / Page Title</label><input type="text" id="aiTitle" placeholder="e.g. Sony WH-1000XM5 Noise Cancelling Headphones"/></div>
+      <button class="ai-run-btn" id="aiBtn" onclick="runAI()">&#9889; Generate SEO</button>
+    </div>
+    <div class="ai-output" id="aiOut">
+      <div class="ai-lbl">&#128196; SEO Meta Description <button class="ai-copy" onclick="copyMeta()">Copy</button></div>
+      <div id="aiResult"></div>
+      <div id="aiChars" style="margin-top:6px;font-size:10px;opacity:0.7;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN PAGE ══ -->
+<div class="page">
+  <div class="content">
+
+    <!-- AFFILIATE PRODUCTS (dynamic) -->
+    <div id="affSection" style="display:none;margin-bottom:28px;">
+      <div class="sec-hd">
+        <h2>&#127381; Your Affiliate Products</h2>
+        <a onclick="clearAff()">&#128465; Clear All</a>
+      </div>
+      <div class="top-picks-grid" id="affGrid"></div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="sec-hd">
+      <h2>Shop by Categories</h2>
+      <a>View All Categories &#8594;</a>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card"><span class="cat-icon">&#128241;</span><span>Electronics</span></div>
+      <div class="cat-card"><span class="cat-icon">&#128247;</span><span>Creator Gear</span></div>
+      <div class="cat-card"><span class="cat-icon">&#128187;</span><span>Laptops</span></div>
+      <div class="cat-card"><span class="cat-icon">&#127911;</span><span>Accessories</span></div>
+      <div class="cat-card"><span class="cat-icon">&#127968;</span><span>Home &amp; Kitchen</span></div>
+      <div class="cat-card"><span class="cat-icon">&#128248;</span><span>Fashion</span></div>
+      <div class="cat-card"><span class="cat-icon">&#127918;</span><span>Gaming</span></div>
+    </div>
+
+    <!-- TRENDING NOW -->
+    <div class="sec-hd">
+      <h2>Trending Now &#128293;</h2>
+      <a>View All &#8594;</a>
+    </div>
+    <div class="prod-scroll" id="trendingGrid">
+      <div class="prod-card"><span class="prod-card-badge badge-bestseller">Bestseller</span><div class="prod-card-img">&#128247;</div><div class="prod-card-name">Sony ZV-E10 Mirrorless Camera</div><div class="prod-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(1.2k)</span></div><div class="prod-price"><span class="ptag" data-inr="64990"></span></div><a class="prod-deal-btn aff" href="#" target="_blank">View Deal &#8599;</a></div>
+      <div class="prod-card"><span class="prod-card-badge badge-popular">Popular</span><div class="prod-card-img">&#128187;</div><div class="prod-card-name">ASUS TUF F15 Gaming Laptop</div><div class="prod-stars">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(982)</span></div><div class="prod-price"><span class="ptag" data-inr="59990"></span></div><a class="prod-deal-btn aff" href="#" target="_blank">View Deal &#8599;</a></div>
+      <div class="prod-card"><span class="prod-card-badge badge-trending">Trending</span><div class="prod-card-img">&#127911;</div><div class="prod-card-name">boAt Noise Cancelling Headphones</div><div class="prod-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(2.1k)</span></div><div class="prod-price"><span class="ptag" data-inr="2499"></span></div><a class="prod-deal-btn aff" href="#" target="_blank">View Deal &#8599;</a></div>
+      <div class="prod-card"><span class="prod-card-badge badge-bestseller">Bestseller</span><div class="prod-card-img">&#9201;</div><div class="prod-card-name">Noise ColorFit Pro 4 Smartwatch</div><div class="prod-stars">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(3.6k)</span></div><div class="prod-price"><span class="ptag" data-inr="2799"></span></div><a class="prod-deal-btn aff" href="#" target="_blank">View Deal &#8599;</a></div>
+      <div class="prod-card"><span class="prod-card-badge badge-popular">Popular</span><div class="prod-card-img">&#127895;</div><div class="prod-card-name">Apple AirPods (2nd Generation)</div><div class="prod-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(1.5k)</span></div><div class="prod-price"><span class="ptag" data-inr="1499"></span></div><a class="prod-deal-btn aff" href="#" target="_blank">View Deal &#8599;</a></div>
+      <div class="prod-card"><span class="prod-card-badge badge-trending">Trending</span><div class="prod-card-img">&#128250;</div><div class="prod-card-name">LG 27" 4K IPS Monitor</div><div class="prod-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(755)</span></div><div class="prod-price"><span class="ptag" data-inr="24999"></span></div><a class="prod-deal-btn aff" href="#" target="_blank">View Deal &#8599;</a></div>
+    </div>
+
+    <!-- POPULAR COMPARISONS -->
+    <div class="sec-hd">
+      <h2>Popular Comparisons</h2>
+      <a>View All Comparisons &#8594;</a>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="comp-imgs"><div class="comp-img">&#128247;</div><div class="comp-img">&#128247;</div></div>
+        <div class="comp-info">
+          <div class="comp-title">Sony A7IV vs Canon R6</div>
+          <div class="comp-sub">Which is better for photography?</div>
+          <button class="comp-btn">Compare Now</button>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-imgs"><div class="comp-img">&#128187;</div><div class="comp-img">&#128187;</div></div>
+        <div class="comp-info">
+          <div class="comp-title">MacBook Air M2 vs Dell XPS 13</div>
+          <div class="comp-sub">Which laptop is best for you?</div>
+          <button class="comp-btn">Compare Now</button>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-imgs"><div class="comp-img">&#128241;</div><div class="comp-img">&#128241;</div></div>
+        <div class="comp-info">
+          <div class="comp-title">iPhone 15 vs Samsung S24</div>
+          <div class="comp-sub">Which flagship should you buy?</div>
+          <button class="comp-btn">Compare Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP PICKS -->
+    <div class="sec-hd">
+      <h2>Top Picks for You</h2>
+      <a>View All Products &#8594;</a>
+    </div>
+    <div class="filters-bar">
+      <select class="filter-sel"><option>All Categories</option><option>Electronics</option><option>Laptops</option><option>Accessories</option></select>
+      <select class="filter-sel"><option>All Brands</option><option>Sony</option><option>Apple</option><option>Samsung</option><option>Logitech</option></select>
+      <select class="filter-sel"><option>Price: Low to High</option><option>Price: High to Low</option><option>Rating: High to Low</option></select>
+      <select class="filter-sel"><option>Rating: High to Low</option><option>Rating: Low to High</option></select>
+    </div>
+    <div class="top-picks-grid">
+      <div class="prod-card"><div class="prod-card-img">&#128266;</div><div class="prod-card-name">Zebronics Zeb-Sound Bluetooth Speaker</div><div class="prod-stars">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(882)</span></div><div class="prod-price"><span class="ptag" data-inr="999"></span></div><a class="prod-deal-btn">View Deal &#8599;</a></div>
+      <div class="prod-card"><div class="prod-card-img">&#128267;</div><div class="prod-card-name">Portronics Power Bank 10000mAh</div><div class="prod-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(1.1k)</span></div><div class="prod-price"><span class="ptag" data-inr="899"></span></div><a class="prod-deal-btn">View Deal &#8599;</a></div>
+      <div class="prod-card"><div class="prod-card-img">&#128250;</div><div class="prod-card-name">Samsung 24" FHD Monitor</div><div class="prod-stars">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(954)</span></div><div class="prod-price"><span class="ptag" data-inr="8999"></span></div><a class="prod-deal-btn">View Deal &#8599;</a></div>
+      <div class="prod-card"><div class="prod-card-img">&#128432;</div><div class="prod-card-name">Logitech MX Master 3S Mouse</div><div class="prod-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(1.2k)</span></div><div class="prod-price"><span class="ptag" data-inr="7495"></span></div><a class="prod-deal-btn">View Deal &#8599;</a></div>
+      <div class="prod-card"><div class="prod-card-img">&#128247;</div><div class="prod-card-name">Digitek DTR 550 LW Tripod</div><div class="prod-stars">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(950)</span></div><div class="prod-price"><span class="ptag" data-inr="1999"></span></div><a class="prod-deal-btn">View Deal &#8599;</a></div>
+      <div class="prod-card"><div class="prod-card-img">&#128250;</div><div class="prod-card-name">Philips 27" IPS Monitor</div><div class="prod-stars">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(543)</span></div><div class="prod-price"><span class="ptag" data-inr="13999"></span></div><a class="prod-deal-btn">View Deal &#8599;</a></div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- ══ SIDEBAR ══ -->
+  <div class="sidebar">
+    <div class="sidebar-card">
+      <h3>Why Ajora?</h3>
+      <div class="feature-item">
+        <div class="feature-icon fi-blue">&#128269;</div>
+        <div class="feature-text"><h4>Smart Search</h4><p>Find exactly what you need in seconds.</p></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon fi-green">&#9989;</div>
+        <div class="feature-text"><h4>Handpicked Products</h4><p>Quality products selected and reviewed.</p></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon fi-orange">&#128176;</div>
+        <div class="feature-text"><h4>Best Deals</h4><p>Compare prices &amp; get the best deals.</p></div>
+      </div>
+      <div class="feature-item" style="margin-bottom:0;">
+        <div class="feature-icon fi-purple">&#9889;</div>
+        <div class="feature-text"><h4>Save Time &amp; Money</h4><p>One search. Many options. Maximum savings.</p></div>
+      </div>
+    </div>
+
+    <div class="subscribe-card">
+      <h3>Get Best Deals Daily!</h3>
+      <p>Subscribe to get top deals, offers and recommendations straight to your inbox.</p>
+      <input class="sub-input" type="email" placeholder="Enter your email"/>
+      <button class="sub-btn">Subscribe</button>
+    </div>
+
+    <div class="social-card">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <div class="soc-btn soc-ig">&#128247;</div>
+        <div class="soc-btn soc-yt">&#9654;</div>
+        <div class="soc-btn soc-tg">&#128232;</div>
+        <div class="soc-btn soc-fb">&#128100;</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="f-logo">AJORA</div>
+      <div class="f-tag">Search Smart. Shop Better.</div>
+      <div style="font-size:11px;color:#666;line-height:1.5;">India's smartest product comparison &amp; affiliate platform.</div>
+      <div class="f-socials">
+        <div class="f-soc">&#128247;</div>
+        <div class="f-soc">&#9654;</div>
+        <div class="f-soc">&#128232;</div>
+        <div class="f-soc">&#128100;</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a>About Us</a><a>Contact Us</a><a>Careers</a><a>Blog</a>
+    </div>
+    <div class="footer-col">
+      <h4>Help &amp; Support</h4>
+      <a>FAQs</a><a>Shipping Policy</a><a>Returns &amp; Refunds</a><a>Terms &amp; Conditions</a>
+    </div>
+    <div class="footer-col">
+      <h4>Important</h4>
+      <a>Privacy Policy</a><a>Affiliate Disclaimer</a><a>Terms of Use</a><a>Cookie Policy</a>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a>Electronics</a><a>Laptops</a><a>Creator Gear</a><a>Accessories</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 AJORA. All rights reserved. &nbsp;|&nbsp; This site contains affiliate links.</span>
+    <span style="color:#2563EB;">Made with ❤️ in India</span>
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════
+// CURRENCY: prices stored in INR
+// ══════════════════════════════════
+var INR_RATE = 83.50;
+var cur = 'INR';
+
+function setCur(c) {
+  cur = c;
+  document.getElementById('btnUSD').classList.toggle('active', c==='USD');
+  document.getElementById('btnINR').classList.toggle('active', c==='INR');
+  document.getElementById('rateLabel').textContent = c==='INR'
+    ? '1 USD = ₹83.50'
+    : 'Showing prices in USD (÷83.50)';
+  renderPrices();
+  renderAff();
+}
+
+function fmt(inrVal) {
+  if(cur==='USD'){
+    return '$' + (inrVal / INR_RATE).toFixed(2);
+  }
+  return '₹' + parseInt(inrVal).toLocaleString('en-IN');
+}
+
+function renderPrices() {
+  document.querySelectorAll('.ptag').forEach(function(el){
+    el.textContent = fmt(parseFloat(el.dataset.inr));
+  });
+}
+renderPrices();
+
+// ══════════════════════════════════
+// SEARCH
+// ══════════════════════════════════
+var products = ['Sony ZV-E10 Mirrorless Camera','ASUS TUF F15 Gaming Laptop','boAt Noise Cancelling Headphones','Noise ColorFit Pro 4 Smartwatch','Apple AirPods 2nd Gen','LG 27" 4K IPS Monitor','Logitech MX Master 3S','Samsung 24" FHD Monitor','MacBook Air M2','iPhone 15','Sony A7IV','Canon R6'];
+
+function handleSearch(v) {
+  var box = document.getElementById('suggBox');
+  if(!v){ box.style.display='none'; return; }
+  var m = products.filter(function(p){ return p.toLowerCase().includes(v.toLowerCase()); });
+  if(!m.length){ box.style.display='none'; return; }
+  box.innerHTML = m.slice(0,6).map(function(p){
+    return '<div class="sugg-item" onmousedown="pickS(\''+p+'\')">&#128269; '+p+'</div>';
+  }).join('');
+  box.style.display='block';
+}
+function hideSugg(){ document.getElementById('suggBox').style.display='none'; }
+function pickS(v){ document.getElementById('navSearch').value=v; hideSugg(); toast('🔍 Searching: "'+v+'"'); }
+function doSearch(){ var v=document.getElementById('navSearch').value; if(v) toast('🔍 Searching: "'+v+'"'); }
+function doHeroSearch(){ var v=document.getElementById('heroSearch').value; if(v) toast('🔍 Searching: "'+v+'"'); }
+function setSearch(v){ document.getElementById('heroSearch').value=v; toast('🔍 Searching: "'+v+'"'); }
+
+// ══════════════════════════════════
+// TOAST
+// ══════════════════════════════════
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.style.display='block';
+  clearTimeout(t._t);
+  t._t = setTimeout(function(){ t.style.display='none'; }, 2500);
+}
+
+// ══════════════════════════════════
+// AFFILIATE UPLOAD
+// ══════════════════════════════════
+var affList = [];
+
+function addAff() {
+  var name  = document.getElementById('affName').value.trim();
+  var price = parseFloat(document.getElementById('affPrice').value);
+  var link  = document.getElementById('affLink').value.trim();
+  var img   = document.getElementById('affImg').value.trim();
+  if(!name){ alert('Enter product name.'); return; }
+  if(!price || price<=0){ alert('Enter a valid price.'); return; }
+  if(!link || !link.startsWith('http')){ alert('Enter a valid URL starting with http.'); return; }
+  affList.push({name,price,link,img});
+  ['affName','affPrice','affLink','affImg'].forEach(function(id){ document.getElementById(id).value=''; });
+  renderAff();
+  toast('✓ Affiliate product added!');
+}
+
+function renderAff() {
+  var sec  = document.getElementById('affSection');
+  var grid = document.getElementById('affGrid');
+  if(!affList.length){ sec.style.display='none'; return; }
+  sec.style.display='block';
+  grid.innerHTML = affList.map(function(p,i){
+    var imgHtml = p.img
+      ? '<img src="'+p.img+'" alt="'+p.name+'" onerror="this.style.display=\'none\'">'
+      : '&#127381;';
+    return '<div class="prod-card" style="border:2px solid #dbeafe;">'
+      +'<span class="prod-card-badge" style="background:#2563EB;color:white;">AFFILIATE</span>'
+      +'<div class="prod-card-img">'+imgHtml+'</div>'
+      +'<div class="prod-card-name">'+p.name+'</div>'
+      +'<div class="prod-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>Affiliate Pick</span></div>'
+      +'<div class="prod-price">'+fmt(p.price)+'</div>'
+      +'<a class="prod-deal-btn aff" href="'+p.link+'" target="_blank" rel="noopener">View Deal &#8599;</a>'
+      +'<button class="prod-deal-btn" style="margin-top:6px;background:#fff1f2;border-color:#fca5a5;color:#dc2626;" onclick="removeAff('+i+')">Remove</button>'
+      +'</div>';
+  }).join('');
+}
+
+function removeAff(i){ affList.splice(i,1); renderAff(); }
+function clearAff(){ affList=[]; renderAff(); }
+
+// ══════════════════════════════════
+// AI SEO META GENERATOR
+// ══════════════════════════════════
+async function runAI() {
+  var title = document.getElementById('aiTitle').value.trim();
+  var btn   = document.getElementById('aiBtn');
+  var out   = document.getElementById('aiOut');
+  var res   = document.getElementById('aiResult');
+  var chars = document.getElementById('aiChars');
+  if(!title){ alert('Enter a product title.'); return; }
+  btn.disabled=true; btn.textContent='⏳ Generating…'; out.classList.remove('show');
+  try {
+    var r = await fetch('http://localhost:5000/api/v1/seo/generate-meta' , {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({title})
+    });
+    var d = await r.json();
+    if(!d.success) throw new Error(d.message);
+    var text = d.data.metaDescription;
+    document.getElementById('seoMeta').content = text;
+    res.textContent = text;
+    chars.textContent = '📊 '+d.data.characterCount+'/160 characters '+(d.data.isOptimal?'✅ Perfect!':'⚠️ Too long');
+    out.classList.add('show');
+    toast('✓ SEO meta generated!');
+  } catch(e) {
+    res.textContent = '❌ Error: '+e.message;
+    chars.textContent='';
+    out.classList.add('show');
+  } finally {
+    btn.disabled=false; btn.textContent='⚡ Generate SEO';
+  }
+}
